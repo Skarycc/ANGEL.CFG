@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANGEL.CC — конфиги для CS2</title>
+    <style>
+        /* ===== БАЗА ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0a0a0a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ===== ПЛАВНОЕ ПОЯВЛЕНИЕ ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes tabContentIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInUp 1.2s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        /* ===== ГЛАВНАЯ КАРТОЧКА ===== */
+        .main-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: #111;
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+            margin-bottom: 30px;
+            width: 100%;
+            transition: box-shadow 0.3s ease;
+        }
+        .main-card:hover {
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 255, 255, 0.03);
+        }
+
+        /* ===== ФОТО ===== */
+        .image-section {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+        .image-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            transform: rotateY(-6deg) rotateX(2deg);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+            cursor: pointer;
+        }
+        .image-wrapper img {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            display: block;
+            border-radius: 16px;
+            filter: grayscale(100%) brightness(0.85) contrast(1.1);
+            transition: filter 0.5s ease;
+            pointer-events: none;
+        }
+        .image-wrapper:hover img {
+            filter: grayscale(100%) brightness(1) contrast(1.15);
+        }
+        .image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(135deg, #ffffff22, #44444422, #ffffff11);
+            z-index: -1;
+            border-radius: 20px;
+            filter: blur(18px);
+            opacity: 0.4;
+            transition: opacity 0.4s ease;
+        }
+        .image-wrapper:hover::before {
+            opacity: 0.9;
+        }
+
+        /* ===== ТЕКСТ ===== */
+        .text-section {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .title {
+            font-size: 3.4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #ffffff, #aaaaaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.08);
+        }
+        .subtitle {
+            font-size: 1.05rem;
+            color: #999;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            border-left: 3px solid #ffffff44;
+            padding-left: 15px;
+            text-align: left;
+        }
+        .subtitle strong { color: #ffffff; font-weight: 700; }
+        .subtitle span { color: #cccccc; font-weight: 700; }
+
+        .description {
+            color: #888;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        /* ===== КНОПКИ ===== */
+        .download-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+            align-items: stretch;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+        .btn-primary {
+            background: #ffffff;
+            color: #000;
+            border-color: #ffffff;
+        }
+        .btn-primary:hover {
+            background: #dddddd;
+            border-color: #dddddd;
+            transform: scale(1.04);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #ccc;
+            border: 1px solid #444;
+        }
+        .btn-secondary:hover {
+            border-color: #ffffff;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.04);
+            transform: scale(1.04);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== ВКЛАДКИ ===== */
+        .cfg-tabs-section {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1.4s cubic-bezier(0.23, 1, 0.32, 1) both;
+            animation-delay: 0.2s;
+        }
+        .cfg-tabs-header {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .cfg-tab-btn {
+            padding: 14px 26px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            background: #111;
+            color: #888;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .cfg-tab-btn:hover {
+            color: #fff;
+            border-color: #666;
+            background: #1a1a1a;
+        }
+        .cfg-tab-btn.active {
+            color: #000;
+            background: #ffffff;
+            border-color: #ffffff;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+        }
+        .cfg-tabs-content {
+            background: #111;
+            border: 1px solid #2a2a2a;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            min-height: 180px;
+        }
+        .cfg-tab-pane { display: none; }
+        .cfg-tab-pane.active {
+            display: block;
+            animation: tabContentIn 0.4s ease both;
+        }
+        .cfg-tab-pane h3 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        .cfg-tab-pane p {
+            color: #999;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+        .cfg-tab-pane p strong { color: #fff; }
+        .cfg-tab-pane .btn { font-size: 0.85rem; padding: 12px 24px; }
+
+        /* ===== СОЦСЕТИ ===== */
+        .footer {
+            width: 100%;
+            text-align: center;
+            padding: 25px 0 10px;
+            margin-top: auto;
+            border-top: 1px solid #222;
+            animation: fadeInUp 1.5s ease both;
+            animation-delay: 0.3s;
+        }
+        .social-title {
+            color: #666;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .social-link {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 22px;
+            border-radius: 50px;
+            background: #111;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .social-link:hover {
+            color: #fff;
+            background: #1a1a1a;
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.12);
+            transform: translateY(-3px);
+        }
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            color: #555;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        .copyright span { color: #fff; }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .main-card { padding: 20px; flex-direction: column; align-items: center; }
+            .title { font-size: 2.2rem; text-align: center; }
+            .subtitle {
+                text-align: center;
+                border-left: none;
+                border-bottom: 2px solid #444;
+                padding-bottom: 10px;
+                padding-left: 0;
+            }
+            .description { text-align: center; }
+            .download-buttons { justify-content: center; }
+            .btn { width: 100%; }
+            .cfg-tab-btn { padding: 12px 18px; font-size: 0.8rem; width: 100%; }
+            .cfg-tabs-header { flex-direction: column; }
+            .image-wrapper { transform: rotateY(-4deg) rotateX(1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ГЛАВНАЯ КАРТОЧКА -->
+        <div class="main-card">
+            <div class="image-section">
+                <div class="image-wrapper" id="tiltImage">
+                    <!-- Замените src на путь к вашему фото -->
+                    <img src="Miku.png" alt="ANGEL.CC">
+                </div>
+            </div>
+
+            <div class="text-section">
+                <h1 class="title">ANGEL.CC</h1>
+                <p class="subtitle">
+                    <strong>Лучшие конфиги</strong> для читов на <strong>Counter-Strike 2</strong>. <br><br>
+                    Сборник проверенных настроек для комфортной и стабильной игры. Всё актуально и готово к использованию.
+                </p>
+                <div class="description">
+                    Сборник лучших кфг на читы для Counter-Strike 2
+                </div>
+
+                <div class="download-buttons">
+                    <a href="https://t.me/raze_club_bot" target="_blank" class="btn btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Скачать skeet 
+                    </a>
+                    <a href="https://drive.google.com/file/d/1KKBG6aKGuMLwxsm5fiWqzaz8ev5cH4SG/view?usp=sharing" target="_blank" class="btn btn-secondary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        скачать neverlose (временно не работает)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКИ С КОНФИГАМИ -->
+        <div class="cfg-tabs-section">
+            <div class="cfg-tabs-header">
+                <button class="cfg-tab-btn active" data-tab="tab-skary">Skary Configs</button>
+                <button class="cfg-tab-btn" data-tab="tab-raze">Raze Pack</button>
+                <button class="cfg-tab-btn" data-tab="tab-random">Random CFGs</button>
+            </div>
+
+            <div class="cfg-tabs-content">
+                <div class="cfg-tab-pane active" id="tab-skary">
+                    <h3>Skary Configs</h3>
+                    <p>Персональные конфиги от <strong>Skary</strong> — оптимальные настройки для стабильной игры и максимальной производительности. Включает готовые бинды, визуальные настройки и пресеты для комфортной игры.</p>
+                    <a href="https://drive.google.com/drive/folders/1enuil7p3NLM_sC032K73QUD-S70s_8_V?usp=sharing" target="_blank" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Скачать конфиг
+                    </a>
+                </div>
+
+                <div class="cfg-tab-pane" id="tab-raze">
+                    <h3>Raze Pack</h3>
+                    <p>Сборник конфигов от <strong>Raze</strong> — несколько вариантов настроек под разные стили игры. Подходит как для агрессивного, так и для более спокойного геймплея. В паке собраны актуальные версии и бинды.</p>
+                    <a href="https://drive.google.com/drive/folders/1mKZDY-MeU7teyOkVwZn-RZz9i105i7oP?usp=sharing" target="_blank" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Получить пак
+                    </a>
+                </div>
+
+                <div class="cfg-tab-pane" id="tab-random">
+                    <h3>Random CFGs</h3>
+                    <p>Случайные конфиги из архива — подборка разнообразных настроек на любой вкус. Если не знаешь, что выбрать, — начни с этой вкладки: здесь собраны интересные и нестандартные варианты.</p>
+                    <a href="https://drive.google.com/drive/folders/15TwyLUg5r05gD8yaO-S2vg5RyWjpSV1u?usp=drive_link" target="_blank" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        Открыть архив
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- СОЦСЕТИ -->
+        <footer class="footer">
+            <div class="social-title">Наши контакты</div>
+            <div class="social-links">
+                <a href="https://t.me/skarytgk" target="_blank" class="social-link">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    Telegram
+                </a>
+                <a href="https://discord.gg/JPbeSXfgnr" target="_blank" class="social-link">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                    Discord
+                </a>
+            </div>
+        </footer>
+
+        <div class="copyright">
+            Copyright &copy; 2026 <span>skarycc</span>. All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        // ===== ЭФФЕКТ НАКЛОНА ФОТО ПРИ НАВЕДЕНИИ =====
+        const imageWrapper = document.getElementById('tiltImage');
+
+        imageWrapper.addEventListener('mousemove', (e) => {
+            const rect = imageWrapper.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -12;
+            const rotateY = ((x - centerX) / centerX) * 12;
+
+            imageWrapper.style.transform = `rotateX(${rotateX + 2}deg) rotateY(${rotateY - 6}deg) scale(1.03)`;
+            imageWrapper.style.transition = 'transform 0.1s ease-out, box-shadow 0.3s ease';
+            imageWrapper.style.boxShadow = '0 0 40px rgba(255, 255, 255, 0.2)';
+        });
+
+        imageWrapper.addEventListener('mouseleave', () => {
+            imageWrapper.style.transition = 'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease';
+            imageWrapper.style.transform = 'rotateY(-6deg) rotateX(2deg)';
+            imageWrapper.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.7)';
+        });
+
+        // ===== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК =====
+        const tabButtons = document.querySelectorAll('.cfg-tab-btn');
+        const tabPanes = document.querySelectorAll('.cfg-tab-pane');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-tab');
+
+                tabButtons.forEach(b => b.classList.remove('active'));
+                tabPanes.forEach(p => p.classList.remove('active'));
+
+                btn.classList.add('active');
+                const targetPane = document.getElementById(targetId);
+                if (targetPane) targetPane.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
